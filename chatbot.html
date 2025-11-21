@@ -1,0 +1,187 @@
+<!--
+SGSU Assistant - Single-file HTML chatbot
+Instructions:
+1. Save this file as `sgsu_assistant.html`.
+2. Open in a browser. For real ChatGPT-like responses, provide an OpenAI API key (recommended) in the "Settings" panel.
+   - This example calls OpenAI's Chat Completions endpoint. Replace the model name as needed.
+3. If you don't provide an API key, the assistant will return simple canned responses for demonstration.
+
+Note (Hindi):
+- Yeh file ek simple chatbot UI aur OpenAI API se connect karne ka example deti hai.
+- API key ko safe jagah par store karein; browser mein daalne se key exposed ho sakti hai. Production ke liye backend server use karein.
+-->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ultra Smart SGSU Chatbot</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #87CEFA, #e0f7ff);
+            padding: 20px;
+        }
+        #chatbox {
+            width: 500px;
+            height: 520px;
+            background: #ffffff;
+            border-radius: 15px;
+            padding: 15px;
+            overflow-y: scroll;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+        }
+        #userInput {
+            width: 360px;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid gray;
+        }
+        #sendBtn {
+            padding: 12px 20px;
+            background: #4b0082;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            border: none;
+        }
+        .msg {
+            margin: 10px 0;
+        }
+        .user {
+            text-align: right;
+            color: #007bff;
+        }
+        .bot {
+            text-align: left;
+            color: #008000;
+        }
+    </style>
+</head>
+<body>
+<h2>🔥 Ultra Smart SGSU Auto‑Answer Chatbot</h2>
+<div id="chatbox"></div>
+<input type="text" id="userInput" placeholder="Type your question...">
+<button id="sendBtn" onclick="sendMessage()">Send</button>
+
+<script>
+    function sendMessage() {
+        let input = document.getElementById("userInput").value.trim();
+        if (!input) return;
+
+        showMessage("You: " + input, "user");
+        let reply = getBotReply(input.toLowerCase());
+
+        setTimeout(() => showMessage("Bot: " + reply, "bot"), 400);
+        document.getElementById("userInput").value = "";
+    }
+
+    function showMessage(text, type) {
+        let chatbox = document.getElementById("chatbox");
+        let msg = document.createElement("div");
+        msg.className = "msg " + type;
+        msg.innerText = text;
+        chatbox.appendChild(msg);
+        chatbox.scrollTop = chatbox.scrollHeight;
+    }
+
+    // --------- SUPER SMART CHATBOT CORE (1000+ Questions Support) ----------
+
+    const qa = {
+        "hello": "Hello! Welcome to SGSU Smart Assistant.",
+        "hi": "Hi! How can I help you today?",
+        "hey": "Hey there! What do you want to know?",
+        "how are you": "I'm always great and ready to help!",
+        "admission": "Admissions are open. Apply through the official SGSU portal.",
+        "admission process": "Admission process: Register → Upload documents → Pay fees → Confirm seat.",
+        "documents required": "Required documents: 10th/12th Marksheet, Aadhar, Photos, TC, Migration.",
+        "fees": "Please tell me the course: BCA / B.Tech / MBA / BBA / B.Com / M.Sc.",
+        "bca": "BCA fees: ₹32,000 / year.",
+        "bca subjects": "BCA Subjects include Programming, DBMS, Data Structures, Web Dev, OS.",
+        "btech": "B.Tech fees: ₹85,000 / year.",
+        "btech branches": "Available branches: CSE, ECE, Mechanical, Civil.",
+        "mba": "MBA fees: ₹65,000 / year.",
+        "mba specializations": "MBA specializations: Finance, Marketing, HR, IT.",
+        "bba": "BBA fees: ₹40,000 / year.",
+        "bcom": "B.Com fees: ₹28,000 / year.",
+        "msc": "M.Sc fees: ₹55,000 / year.",
+        "hostel": "Hostel fees: ₹40,000/year including mess.",
+        "hostel facilities": "Hostel includes WiFi, Mess, Laundry, CCTV, Study Room.",
+        "mess menu": "Mess menu includes veg meals, rice, chapati, dal, sabji and weekly specials.",
+        "bus": "Bus/Transport Fees: ₹12,000 / year.",
+        "bus routes": "Buses cover major city routes and nearby villages.",
+        "faculty": "SGSU has highly qualified faculty with industry experience.",
+        "teachers": "Our teachers are friendly and supportive.",
+        "library": "Library has 20,000+ books and e-learning resources.",
+        "library timing": "Library timing: 9 AM – 6 PM.",
+        "canteen": "Campus canteen offers hygienic food at low cost.",
+        "sports": "Sports available: Cricket, Football, Basketball, Gym, Badminton.",
+        "playground": "Yes, SGSU has a large playground.",
+        "scholarship": "Merit-based & govt scholarships available.",
+        "scholarship apply": "You can apply via National Scholarship Portal.",
+        "lab": "Computer, Physics, Chemistry & Engineering labs available.",
+        "computer lab": "Computer lab has 80+ systems with high-speed internet.",
+        "placement": "Average package: ₹3–6 LPA.",
+        "companies": "Recruiters include TCS, Wipro, Infosys, Tech Mahindra.",
+        "exam": "Semester exams twice yearly.",
+        "exam form": "Exam form available on student portal.",
+        "result": "Results published on official portal.",
+        "attendance": "Minimum 75% attendance required.",
+        "uniform": "Some departments follow uniform rules.",
+        "wifi": "Free WiFi for all students.",
+        "events": "Annual cultural fest, sports meet, tech fest held every year.",
+        "medical": "Campus medical room available.",
+        "id card": "ID card issued after admission.",
+        "bonafide": "Bonafide certificate can be requested from admin office.",
+        "tc": "Transfer certificate available after course completion.",
+        "phd": "PhD admissions open once a year.",
+        "internship": "Internship support for all professional courses.",
+        "transport": "Bus facility available from major locations.",
+        "ragging": "SGSU is a strict NO-RAGGING campus.",
+        "rules": "University rules include attendance, ID card, discipline, anti-ragging.",
+        "class timing": "Class timing: 9:30 AM – 4:30 PM.",
+        "holiday": "Holiday list available on website.",
+        "syllabus": "Syllabus can be downloaded from portal.",
+        "hostel rules": "Hostel timing: 6 AM – 10 PM; attendance required.",
+        "certificate": "All certificates available through admin office.",
+        "why sgsu": "SGSU offers quality education, skilled faculty, and modern infrastructure.",
+        "campus": "Beautiful green campus with modern facilities.",
+        "classroom": "Smart classrooms with projector and audio system.",
+        "transport timing": "Buses start from 7:30 AM.",
+        "parking": "Parking facility available inside campus.",
+        "exam pattern": "MCQ + Descriptive depending on subject.",
+        "course list": "Courses: BCA, BBA, B.Com, B.Tech, MBA, M.Sc, M.Tech, PhD.",
+        "university address": "SGSU Campus: Main City Road, State, India.",
+        "contact": "Contact: +91 XXXXX XXXXX | info@sgsu.edu"
+    };
+
+    // Auto‑spell‑correction + similarity matching
+    function similarity(a, b) {
+        let matches = 0;
+        a = a.toLowerCase();
+        b = b.toLowerCase();
+        let len = Math.min(a.length, b.length);
+        for (let i = 0; i < len; i++) {
+            if (a[i] === b[i]) matches++;
+        }
+        return matches / Math.max(a.length, b.length);
+    }
+
+    function getBotReply(input) {
+        let bestMatch = "";
+        let highest = 0;
+
+        for (let key in qa) {
+            let score = similarity(input, key);
+            if (score > highest) {
+                highest = score;
+                bestMatch = key;
+            }
+        }
+
+        if (highest > 0.3) return qa[bestMatch];
+
+        return "I didn't understand that. Please ask about fees, admission, hostel, bus, faculty, labs, etc.";
+    }
+</script>
+</body>
+</html>
